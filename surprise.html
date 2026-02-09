@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Last Thing</title>
+    <style>
+        body {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 0 24px;
+            background-color: #fff5f5;
+            color: #4a3333;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.125rem;
+            line-height: 1.8;
+            overflow-x: hidden;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            text-align: center;
+            color: #c45b6e;
+            margin-bottom: 40px;
+            font-weight: normal;
+            letter-spacing: 0.02em;
+        }
+
+        p {
+            margin-bottom: 28px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e8cccc;
+            margin: 36px 0;
+            width: 100%;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeSlideUp 0.7s ease forwards;
+        }
+
+        .fade-in:nth-child(1) { animation-delay: 0s; }
+        .fade-in:nth-child(2) { animation-delay: 0.3s; }
+        .fade-in:nth-child(3) { animation-delay: 0.6s; }
+        .fade-in:nth-child(4) { animation-delay: 0.9s; }
+        .fade-in:nth-child(5) { animation-delay: 1.2s; }
+        .fade-in:nth-child(6) { animation-delay: 1.5s; }
+
+        .final-message {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #c45b6e;
+            font-style: italic;
+            margin: 20px 0 36px;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav-btn {
+            display: inline-block;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.05rem;
+            padding: 14px 36px;
+            border-radius: 8px;
+            border: 1px solid #c45b6e;
+            background-color: #c45b6e;
+            color: #fff;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #b04e60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(196, 91, 110, 0.3);
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: center;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in {
+                opacity: 1;
+                animation: none;
+            }
+
+            .nav-btn {
+                transition: none;
+            }
+
+            .nav-btn:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="fade-in">One Last Thing</h1>
+
+    <p class="fade-in">
+        I could write a hundred pages about why you matter to me, but
+        you already know. You feel it in the way I look at you, in the
+        way I always reach for your hand, in the silence that never
+        feels empty when I'm with you.
+    </p>
+
+    <p class="fade-in">
+        You didn't just walk into my life — you changed it. You made me
+        someone who believes in something this good. And I don't ever
+        want to take that for granted.
+    </p>
+
+    <hr class="fade-in">
+
+    <p class="final-message fade-in">
+        I love everything about you.
+    </p>
+
+    <hr class="fade-in">
+
+    <div class="nav-row fade-in">
+        <a href="index.html" class="nav-btn">Go back to the beginning</a>
+    </div>
+
+</body>
+</html>

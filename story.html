@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story</title>
+    <style>
+        body {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 0 24px;
+            background-color: #fff5f5;
+            color: #4a3333;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.125rem;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            text-align: center;
+            color: #c45b6e;
+            margin-bottom: 40px;
+            font-weight: normal;
+            letter-spacing: 0.02em;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: #b56b7a;
+            font-weight: normal;
+            font-style: italic;
+            margin-top: 12px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 28px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e8cccc;
+            margin: 36px 0;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeSlideUp 0.7s ease forwards;
+        }
+
+        .fade-in:nth-child(1)  { animation-delay: 0s; }
+        .fade-in:nth-child(2)  { animation-delay: 0.1s; }
+        .fade-in:nth-child(3)  { animation-delay: 0.2s; }
+        .fade-in:nth-child(4)  { animation-delay: 0.3s; }
+        .fade-in:nth-child(5)  { animation-delay: 0.4s; }
+        .fade-in:nth-child(6)  { animation-delay: 0.5s; }
+        .fade-in:nth-child(7)  { animation-delay: 0.6s; }
+        .fade-in:nth-child(8)  { animation-delay: 0.7s; }
+        .fade-in:nth-child(9)  { animation-delay: 0.8s; }
+        .fade-in:nth-child(10) { animation-delay: 0.9s; }
+        .fade-in:nth-child(11) { animation-delay: 1.0s; }
+
+        /* Chapter markers */
+        .chapter {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 36px;
+        }
+
+        .chapter::before {
+            content: "\2661";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: #c45b6e;
+            font-size: 1.2rem;
+        }
+
+        .chapter h2 {
+            margin-top: 0;
+        }
+
+        .chapter p {
+            margin-bottom: 0;
+        }
+
+        /* Navigation */
+        .nav-btn {
+            display: inline-block;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.05rem;
+            padding: 14px 36px;
+            border-radius: 8px;
+            border: 1px solid #e8cccc;
+            background-color: #fceced;
+            color: #4a3333;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #f8dcde;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(196, 91, 110, 0.2);
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in {
+                opacity: 1;
+                animation: none;
+            }
+
+            .nav-btn {
+                transition: none;
+            }
+
+            .nav-btn:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="fade-in">Our Story</h1>
+
+    <p class="fade-in">
+        Every good love story has a beginning that almost didn't happen,
+        a middle full of little moments that meant everything,
+        and no ending in sight.
+    </p>
+
+    <hr class="fade-in">
+
+    <div class="chapter fade-in">
+        <h2>The Meeting</h2>
+        <p>
+            We met at Wandy's house. You were there, I was there — and I
+            didn't even say hi. Looking back, I can't believe I almost let
+            you slip by. Something told me I'd get another chance. I'm glad
+            I was right.
+        </p>
+    </div>
+
+    <div class="chapter fade-in">
+        <h2>The First Date</h2>
+        <p>
+            Osteria — with Rayston and Heem. Not exactly a candlelit dinner
+            for two, but it didn't matter. I wasn't paying attention to
+            anyone else. That was the night I knew I wanted more of you.
+        </p>
+    </div>
+
+    <div class="chapter fade-in">
+        <h2>The Inside Jokes</h2>
+        <p>
+            Me under the blanket — you know exactly what I'm talking about.
+            And "sometimes I don't like it when I'm wrong." The things only
+            we understand. The little language we built just for us.
+        </p>
+    </div>
+
+    <hr class="fade-in">
+
+    <p class="fade-in" style="text-align: center; color: #b56b7a; font-style: italic;">
+        This is just the beginning of our story.
+    </p>
+
+    <div class="nav-row fade-in">
+        <a href="index.html" class="nav-btn">Back to Home</a>
+        <a href="date.html" class="nav-btn">The Date</a>
+    </div>
+
+</body>
+</html>

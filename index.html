@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 0 24px;
+            background-color: #fff5f5;
+            color: #4a3333;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.125rem;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            text-align: center;
+            color: #c45b6e;
+            margin-bottom: 40px;
+            font-weight: normal;
+            letter-spacing: 0.02em;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: #b56b7a;
+            font-weight: normal;
+            font-style: italic;
+            margin-top: 12px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 28px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e8cccc;
+            margin: 36px 0;
+        }
+
+        .closing {
+            text-align: center;
+            margin-top: 40px;
+            color: #b56b7a;
+            font-style: italic;
+        }
+
+        /* Fade-in + slide-up animation */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeSlideUp 0.7s ease forwards;
+        }
+
+        .fade-in:nth-child(1)  { animation-delay: 0s; }
+        .fade-in:nth-child(2)  { animation-delay: 0.1s; }
+        .fade-in:nth-child(3)  { animation-delay: 0.2s; }
+        .fade-in:nth-child(4)  { animation-delay: 0.3s; }
+        .fade-in:nth-child(5)  { animation-delay: 0.4s; }
+        .fade-in:nth-child(6)  { animation-delay: 0.5s; }
+        .fade-in:nth-child(7)  { animation-delay: 0.6s; }
+        .fade-in:nth-child(8)  { animation-delay: 0.7s; }
+        .fade-in:nth-child(9)  { animation-delay: 0.8s; }
+        .fade-in:nth-child(10) { animation-delay: 0.9s; }
+        .fade-in:nth-child(11) { animation-delay: 1.0s; }
+        .fade-in:nth-child(12) { animation-delay: 1.1s; }
+        .fade-in:nth-child(13) { animation-delay: 1.2s; }
+        .fade-in:nth-child(14) { animation-delay: 1.3s; }
+        .fade-in:nth-child(15) { animation-delay: 1.4s; }
+        .fade-in:nth-child(16) { animation-delay: 1.5s; }
+        .fade-in:nth-child(17) { animation-delay: 1.6s; }
+
+        /* Q&A Accordion */
+        .qa-item {
+            margin-bottom: 12px;
+        }
+
+        .qa-question {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background-color: #fceced;
+            border: 1px solid #e8cccc;
+            color: #4a3333;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1rem;
+            padding: 14px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .qa-question:hover {
+            background-color: #f8dcde;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(196, 91, 110, 0.15);
+        }
+
+        .qa-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.35s ease, opacity 0.3s ease, padding 0.35s ease;
+            padding: 0 18px;
+            color: #6b4a4a;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .qa-answer-inner {
+            overflow: hidden;
+        }
+
+        .qa-answer.open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            padding: 14px 18px;
+        }
+
+        /* Choose Your Answer */
+        .answer-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 28px 0;
+        }
+
+        .answer-btn {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.1rem;
+            padding: 14px 32px;
+            border-radius: 8px;
+            border: 1px solid #e8cccc;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(196, 91, 110, 0.25);
+        }
+
+        .answer-btn.yes {
+            background-color: #c45b6e;
+            color: #fff;
+            border-color: #c45b6e;
+        }
+
+        .answer-btn.yes:hover {
+            background-color: #b04e60;
+        }
+
+        .answer-btn.maybe {
+            background-color: #fceced;
+            color: #4a3333;
+        }
+
+        .answer-btn.maybe:hover {
+            background-color: #f8dcde;
+        }
+
+        .answer-response {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #fceced;
+            display: none;
+        }
+
+        .answer-response.visible {
+            display: block;
+            animation: fadeSlideUp 0.4s ease forwards;
+        }
+
+        /* Floating hearts */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(0.6) rotate(25deg);
+            }
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -30px;
+            font-size: 1.4rem;
+            animation: floatUp 3.5s ease-out forwards;
+            user-select: none;
+        }
+
+        /* Poll / Slider */
+        .poll-wrapper {
+            text-align: center;
+        }
+
+        .poll-wrapper h2 {
+            text-align: center;
+        }
+
+        .slider-value {
+            font-size: 2.5rem;
+            color: #c45b6e;
+            font-weight: normal;
+            margin: 16px 0 8px;
+            transition: transform 0.15s ease;
+        }
+
+        .slider-value.bump {
+            transform: scale(1.15);
+        }
+
+        .poll-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            max-width: 400px;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(to right, #e8cccc, #c45b6e);
+            outline: none;
+            margin: 12px 0 24px;
+        }
+
+        .poll-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #c45b6e;
+            cursor: pointer;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 8px rgba(196, 91, 110, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .poll-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            box-shadow: 0 3px 12px rgba(196, 91, 110, 0.5);
+        }
+
+        .poll-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #c45b6e;
+            cursor: pointer;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 8px rgba(196, 91, 110, 0.35);
+        }
+
+        .poll-message {
+            min-height: 3.5em;
+            font-size: 1.1rem;
+            color: #6b4a4a;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .poll-message.updating {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        /* Navigation */
+        .nav-section {
+            text-align: center;
+        }
+
+        .nav-section h2 {
+            text-align: center;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.05rem;
+            padding: 14px 36px;
+            border-radius: 8px;
+            border: 1px solid #e8cccc;
+            background-color: #fceced;
+            color: #4a3333;
+            text-decoration: none;
+            width: 220px;
+            text-align: center;
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #f8dcde;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(196, 91, 110, 0.2);
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in {
+                opacity: 1;
+                animation: none;
+            }
+
+            .qa-answer {
+                transition: none;
+            }
+
+            .qa-question,
+            .answer-btn,
+            .nav-btn {
+                transition: none;
+            }
+
+            .qa-question:hover,
+            .answer-btn:hover,
+            .nav-btn:hover {
+                transform: none;
+            }
+
+            .answer-response.visible {
+                animation: none;
+            }
+
+            .floating-heart {
+                animation: none;
+                display: none;
+            }
+
+            .slider-value {
+                transition: none;
+            }
+
+            .poll-message {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="fade-in">Will You Be My Valentine?</h1>
+
+    <p class="fade-in">
+        You make the ordinary feel extraordinary. The way you laugh, the way you
+        care, the way you see the best in everything around you — it all reminds
+        me how lucky I am to have you in my life. You are my favorite person, and
+        every day with you feels like a gift I never want to stop unwrapping.
+    </p>
+
+    <hr class="fade-in">
+
+    <h2 class="fade-in">Our Story</h2>
+
+    <p class="fade-in">
+        From the moment we met, something just felt right. Every chapter we've
+        written together — the late-night conversations, the spontaneous
+        adventures, the quiet moments that meant the most — has made me fall for
+        you a little more. This is only the beginning, and I can't wait to see
+        where our story goes next.
+    </p>
+
+    <hr class="fade-in">
+
+    <h2 class="fade-in">The Question</h2>
+
+    <p class="fade-in">
+        So here it is, simple and from the heart: will you spend Valentine's Day
+        with me? Let me plan something special for us — just you and me,
+        celebrating the thing I'm most grateful for: us.
+    </p>
+
+    <hr class="fade-in">
+
+    <section class="fade-in">
+        <h2>Quick Q&amp;A</h2>
+        <p>How well do you know us? Tap to reveal.</p>
+
+        <div class="qa-item">
+            <button class="qa-question">How did we meet?</button>
+            <div class="qa-answer"><div class="qa-answer-inner">We met at Wandy's house… and I didn't even say hi.</div></div>
+        </div>
+
+        <div class="qa-item">
+            <button class="qa-question">Our first date?</button>
+            <div class="qa-answer"><div class="qa-answer-inner">Osteria — with Rayston and Heem.</div></div>
+        </div>
+
+        <div class="qa-item">
+            <button class="qa-question">What's our inside joke?</button>
+            <div class="qa-answer"><div class="qa-answer-inner">Me under the blanket… and "sometimes I don't like it when I'm wrong."</div></div>
+        </div>
+
+        <div class="qa-item">
+            <button class="qa-question">What do I love about you the most?</button>
+            <div class="qa-answer"><div class="qa-answer-inner">I love everything about you.</div></div>
+        </div>
+    </section>
+
+    <hr class="fade-in">
+
+    <section class="fade-in">
+        <h2>Choose Your Answer</h2>
+        <div class="answer-buttons">
+            <button class="answer-btn yes" data-answer="yes">Yes</button>
+            <button class="answer-btn maybe" data-answer="maybe">Let me think</button>
+        </div>
+        <div class="answer-response" id="answer-response"></div>
+    </section>
+
+    <hr class="fade-in">
+
+    <section class="fade-in poll-wrapper">
+        <h2>One more thing&hellip;</h2>
+        <p>How handsome am I?</p>
+        <div class="slider-value" id="slider-value">100</div>
+        <input type="range" min="0" max="100" value="100" class="poll-slider" id="poll-slider">
+        <div class="poll-message" id="poll-message">Correct.</div>
+    </section>
+
+    <hr class="fade-in">
+
+    <section class="fade-in nav-section">
+        <h2>Explore</h2>
+        <nav class="nav-links">
+            <a href="story.html" class="nav-btn">Our Story</a>
+            <a href="date.html" class="nav-btn">The Date</a>
+            <a href="surprise.html" class="nav-btn">One Last Thing</a>
+        </nav>
+    </section>
+
+    <hr class="fade-in">
+
+    <p class="closing fade-in">
+        Forever yours, with all my heart.<br>
+        — Andy
+    </p>
+
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <script>
+        // Q&A accordion
+        document.querySelectorAll(".qa-question").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var answer = this.nextElementSibling;
+                answer.classList.toggle("open");
+            });
+        });
+
+        // Choose your answer
+        var responses = {
+            yes: "You just made me the happiest person alive. I'll text you the plan.",
+            maybe: "Okay\u2026 but I'm still taking you out."
+        };
+
+        // Floating hearts effect
+        function spawnHearts() {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            var container = document.getElementById("hearts-container");
+            var symbols = ["\u2665", "\u2764", "\u2661"];
+            var count = 18;
+
+            for (var i = 0; i < count; i++) {
+                (function (index) {
+                    setTimeout(function () {
+                        var heart = document.createElement("span");
+                        heart.className = "floating-heart";
+                        heart.textContent = symbols[index % symbols.length];
+                        heart.style.left = (Math.random() * 92 + 4) + "%";
+                        heart.style.fontSize = (1 + Math.random() * 1.2) + "rem";
+                        heart.style.color = "rgba(196, 91, 110, " + (0.4 + Math.random() * 0.4) + ")";
+                        heart.style.animationDuration = (2.5 + Math.random() * 2) + "s";
+                        container.appendChild(heart);
+
+                        setTimeout(function () {
+                            heart.remove();
+                        }, 5000);
+                    }, index * 150);
+                })(i);
+            }
+        }
+
+        document.querySelectorAll(".answer-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var key = this.getAttribute("data-answer");
+                var el = document.getElementById("answer-response");
+                el.textContent = responses[key];
+                el.classList.add("visible");
+
+                if (key === "yes") {
+                    spawnHearts();
+                }
+            });
+        });
+
+        // Poll slider
+        var slider = document.getElementById("poll-slider");
+        var valueDisplay = document.getElementById("slider-value");
+        var messageDisplay = document.getElementById("poll-message");
+        var messageTimeout = null;
+
+        slider.addEventListener("input", function () {
+            var val = parseInt(this.value, 10);
+            valueDisplay.textContent = val;
+
+            // Subtle bump animation on the number
+            valueDisplay.classList.remove("bump");
+            void valueDisplay.offsetWidth;
+            valueDisplay.classList.add("bump");
+
+            // Fade out message, swap text, fade back in
+            clearTimeout(messageTimeout);
+            messageDisplay.classList.add("updating");
+
+            messageTimeout = setTimeout(function () {
+                if (val === 100) {
+                    messageDisplay.textContent = "Correct.";
+                } else {
+                    messageDisplay.textContent =
+                        "You\u2019re mistaken \u2014 someone else for Andy Chen. Because he is definitely a 100.";
+                }
+                messageDisplay.classList.remove("updating");
+            }, 200);
+        });
+    </script>
+
+</body>
+</html>
